@@ -34,10 +34,13 @@ Se verificó la aplicación con Python 3.12 y Streamlit 1.68.0. El código utili
 | `modulos/logica.py` | Analiza expresiones y genera, evalúa y clasifica tablas de verdad. |
 | `modulos/conjuntos.py` | Lee conjuntos, ejecuta sus operaciones y determina la inclusión. |
 | `modulos/sistemas.py` | Valida enteros, calcula en Python y formatea el resultado en cada base. |
+| `modulos/simbolos.py` | Muestra los símbolos con el botón de copia nativo de Streamlit. |
 | `.streamlit/config.toml` | Define los colores y los bordes del tema oscuro mediante opciones nativas de Streamlit. |
 | `requirements.txt` | Registra las versiones de las dependencias del entorno. |
 
 Cada módulo expone `mostrar()` para dibujar sus controles y manejar los errores esperados de entrada. Las funciones que realizan cálculos se pueden llamar directamente desde Python. Streamlit vuelve a ejecutar la aplicación al confirmar una entrada o cambiar un selector. `st.session_state["pagina"]` permite que los botones de Inicio actualicen la misma selección que usa el menú superior.
+
+En **Lógica**, **Conjuntos** y el modo **Aritmética** de **Sistemas**, abre **Símbolos para copiar** y pulsa el icono junto al símbolo que quieras usar. Por ejemplo, puedes copiar `∧` y pegarlo en el campo de **Expresión compuesta**.
 
 ## Lógica proposicional
 
@@ -66,7 +69,7 @@ Los paréntesis determinan qué se evalúa primero. A igual prioridad, la implic
 
 ## Sistemas numéricos
 
-`leer_entero()` acepta un signo inicial opcional (`+` o `-`), espacios en los extremos y los dígitos correspondientes a la base seleccionada. En hexadecimal acepta mayúsculas y minúsculas. Los números se escriben directamente, como `FF` o `1011`. Cada entrada admite hasta 1000 caracteres para que incluso el producto de los operandos pueda mostrarse dentro del límite normal de conversión a decimal de Python.
+`leer_entero()` acepta un signo inicial opcional (`+`, `-` o `−`), espacios en los extremos y los dígitos correspondientes a la base seleccionada. En hexadecimal acepta mayúsculas y minúsculas. Los números se escriben directamente, como `FF` o `1011`. Cada entrada admite hasta 1000 caracteres para que incluso el producto de los operandos pueda mostrarse dentro del límite normal de conversión a decimal de Python.
 
 La conversión utiliza `int(texto, base)`. `calcular()` opera con enteros de Python y `formatear_entero()` utiliza `format()` para mostrar el resultado en las bases 2, 8, 10 y 16. Para dividir, `divmod(a, b)` devuelve dos enteros que satisfacen `a = b × cociente + residuo`. Si el residuo es distinto de cero, tiene el signo de `b`. Por ejemplo, en base decimal, `7 ÷ (-3)` produce cociente `-3` y residuo `-2`.
 

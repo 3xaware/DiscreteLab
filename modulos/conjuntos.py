@@ -1,5 +1,7 @@
 import streamlit as st
 
+from modulos.simbolos import mostrar_simbolos
+
 
 OPERACIONES = {
     "A ∪ B": "Unión",
@@ -9,6 +11,15 @@ OPERACIONES = {
     "A △ B": "Diferencia simétrica",
     "U − A": "Complemento de A",
     "U − B": "Complemento de B",
+}
+
+SIMBOLOS = {
+    "∪": "Unión",
+    "∩": "Intersección",
+    "−": "Diferencia",
+    "△": "Diferencia simétrica",
+    "⊆": "Subconjunto",
+    "∅": "Conjunto vacío",
 }
 
 
@@ -62,6 +73,7 @@ def mostrar():
     universo = None
     if operacion in ("U − A", "U − B"):
         universo = leer_conjunto(st.text_input("Conjunto universal U", "1, 2, 3, 4, 5, 6"))
+    mostrar_simbolos(SIMBOLOS)
 
     try:
         resultado = calcular(a, b, operacion, universo)

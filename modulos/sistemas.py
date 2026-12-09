@@ -1,5 +1,7 @@
 import streamlit as st
 
+from modulos.simbolos import mostrar_simbolos
+
 
 BASES = {
     2: ("Binaria", "b"),
@@ -23,6 +25,8 @@ MAX_CARACTERES = 1000
 def leer_entero(texto, base, campo="Número"):
     """Valida los dígitos y devuelve un entero independiente de la base."""
     texto = texto.strip()
+    if texto.startswith("−"):
+        texto = "-" + texto[1:]
     digitos = texto[1:] if texto.startswith(("+", "-")) else texto
     permitidos = DIGITOS[:base]
     permitidos += permitidos.lower()
@@ -100,6 +104,7 @@ def mostrar_aritmetica():
         format_func=lambda signo: f"{OPERACIONES[signo]} ({signo})",
     )
     base_salida = segunda.selectbox("Base de salida", BASES, index=3, format_func=etiqueta_base)
+    mostrar_simbolos(OPERACIONES)
 
     try:
         a = leer_entero(texto_a, base_a, "Primer número")

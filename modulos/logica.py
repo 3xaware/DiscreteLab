@@ -5,6 +5,8 @@ from string import ascii_letters
 import pandas as pd
 import streamlit as st
 
+from modulos.simbolos import mostrar_simbolos
+
 
 OPERADORES = {
     "¬": ("Negación", not_, "Invierte el valor de P."),
@@ -127,6 +129,7 @@ def mostrar():
     modo = st.segmented_control(
         "Modo", ("Operador básico", "Expresión compuesta"), default="Operador básico", required=True
     )
+    mostrar_simbolos({simbolo: datos[0] for simbolo, datos in OPERADORES.items()})
 
     if modo == "Operador básico":
         operador = st.selectbox(
