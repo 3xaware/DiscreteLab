@@ -45,8 +45,11 @@ def calcular(a, b, operacion, universo=None):
 
 
 def mostrar():
-    st.title("Teoría de conjuntos")
-    st.write("Separa los elementos con comas. Deja un campo vacío para representar ∅.")
+    st.header("Teoría de conjuntos", anchor=False, text_alignment="center")
+    st.markdown(
+        "Separa los elementos con comas. Deja un campo vacío para representar ∅.",
+        text_alignment="center",
+    )
 
     primera, segunda = st.columns(2)
     a = leer_conjunto(primera.text_input("Conjunto A", "1, 2, 3"))

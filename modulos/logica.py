@@ -119,8 +119,11 @@ def clasificar(filas):
 
 
 def mostrar():
-    st.title("Lógica proposicional")
-    st.write("Evalúa una proposición para todas sus combinaciones de verdad.")
+    st.header("Lógica proposicional", anchor=False, text_alignment="center")
+    st.markdown(
+        "Evalúa una proposición para todas sus combinaciones de verdad.",
+        text_alignment="center",
+    )
     modo = st.segmented_control(
         "Modo", ("Operador básico", "Expresión compuesta"), default="Operador básico", required=True
     )

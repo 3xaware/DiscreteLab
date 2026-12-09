@@ -126,8 +126,11 @@ def mostrar_aritmetica():
 
 
 def mostrar():
-    st.title("Sistemas numéricos")
-    st.write("Convierte enteros o combina números escritos en distintas bases.")
+    st.header("Sistemas numéricos", anchor=False, text_alignment="center")
+    st.markdown(
+        "Convierte enteros o combina números escritos en distintas bases.",
+        text_alignment="center",
+    )
     modo = st.segmented_control(
         "Modo", ("Conversión", "Aritmética"), default="Conversión", required=True
     )

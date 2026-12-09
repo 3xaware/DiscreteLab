@@ -30,14 +30,14 @@ Se verificó la aplicación con Python 3.12 y Streamlit 1.68.0. El código utili
 
 | Archivo | Responsabilidad |
 | --- | --- |
-| `app.py` | Configura la página y muestra Inicio o el módulo seleccionado en la barra lateral. |
+| `app.py` | Centra el contenido y muestra Inicio o el módulo seleccionado en el menú superior. |
 | `modulos/logica.py` | Analiza expresiones y genera, evalúa y clasifica tablas de verdad. |
 | `modulos/conjuntos.py` | Lee conjuntos, ejecuta sus operaciones y determina la inclusión. |
 | `modulos/sistemas.py` | Valida enteros, calcula en Python y formatea el resultado en cada base. |
 | `.streamlit/config.toml` | Define los colores y los bordes del tema oscuro mediante opciones nativas de Streamlit. |
 | `requirements.txt` | Registra las versiones de las dependencias del entorno. |
 
-Cada módulo expone `mostrar()` para dibujar sus controles y manejar los errores esperados de entrada. Las funciones que realizan cálculos se pueden llamar directamente desde Python. Streamlit vuelve a ejecutar la aplicación al confirmar una entrada o cambiar un selector. `st.session_state["pagina"]` permite que los botones de Inicio actualicen la misma selección que usa la barra lateral.
+Cada módulo expone `mostrar()` para dibujar sus controles y manejar los errores esperados de entrada. Las funciones que realizan cálculos se pueden llamar directamente desde Python. Streamlit vuelve a ejecutar la aplicación al confirmar una entrada o cambiar un selector. `st.session_state["pagina"]` permite que los botones de Inicio actualicen la misma selección que usa el menú superior.
 
 ## Lógica proposicional
 
